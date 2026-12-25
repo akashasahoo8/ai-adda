@@ -1,81 +1,167 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi-Latn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Adda — ULTRON-OS Prompt Hub | AS Group</title>
-<meta name="description" content="AI tools aur ready prompts ek jagah. Founded by AS Group.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Adda | AI tools aur prompts | AS Group</title>
+<meta name="description" content="Photo, video, gaana aur voice ke AI tools aur ready prompts ek jagah. Founded by AS Group.">
 <style>
-:root{--bg:#070a0f;--card:#0d1117;--c2:#161b22;--border:#263042;--text:#e6edf3;--muted:#9aa5b4;--accent:#c93338;--green:#3fb950}
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+:root{--muted:#c4c1e0;--line:rgba(255,255,255,.14);--violet:#7b2ff7;--pink:#f107a3;--cyan:#00f5ff;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,sans-serif;background:radial-gradient(circle at top,#131926,var(--bg) 55%) fixed;color:var(--text)}
-#splash{position:fixed;inset:0;z-index:99;background:var(--bg);display:grid;place-content:center;text-align:center;font-size:28px;font-weight:800;pointer-events:none;animation:bye .4s .7s forwards}
-#splash small{font-size:12px;color:var(--muted)}
-@keyframes bye{to{opacity:0;visibility:hidden}}
-header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--border)}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;line-height:1.5;color:#fff;background:linear-gradient(135deg,#0f0c29,#302b63,#24243e) fixed;padding-bottom:58px}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 16px;background:rgba(15,12,41,.95);border-bottom:1px solid var(--line)}
+header>div:last-child{text-align:right}
 main{max-width:820px;margin:auto;padding:16px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:18px}
-h1,h2{margin:4px 0}.sub,label{color:var(--muted);font-size:13px}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-button,.row a{font:inherit;font-size:13px;background:var(--c2);color:var(--text);border:1px solid #30363d;border-radius:8px;padding:9px 13px;cursor:pointer;text-decoration:none}
-button.primary,button.active{background:var(--accent);border-color:var(--accent);color:#fff}
-pre,textarea{width:100%;background:#010409;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:12px;font:12.5px/1.5 ui-monospace,monospace}
-pre{white-space:pre-wrap;max-height:290px;overflow:auto;margin:0}textarea{min-height:110px}
-.toast{color:var(--green);font-size:13px;min-height:18px}
+.hero{text-align:center;padding:28px 0}
+h1{margin:0;font-size:clamp(3rem,16vw,5.5rem);font-weight:800;line-height:1.15;background:linear-gradient(90deg,var(--cyan),#ff00e5);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{margin:0 0 8px;font-size:20px}
+h3{margin:16px 0 6px;font-size:15px;color:var(--cyan)}
+.card{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:18px;scroll-margin-top:80px}
+.sub,label{color:var(--muted);font-size:13px}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:4px 12px;font-size:13px;margin:4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;align-items:center}
+button,.btn,.row a{display:inline-block;font:600 13px Poppins,system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.1);border:1px solid var(--line);border-radius:30px;padding:11px 20px;cursor:pointer;text-decoration:none}
+button.primary,button.active,.btn{background:linear-gradient(90deg,var(--violet),var(--pink));border-color:transparent}
+button:disabled{opacity:.5}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.tools a{display:block;padding:16px;border-radius:16px;text-decoration:none;color:#fff;font-weight:600;background:linear-gradient(145deg,rgba(123,47,247,.55),rgba(241,7,163,.25));border:1px solid var(--line)}
+.tools b{display:block;font-size:30px}
+.tools small{display:block;color:var(--muted);font-weight:400}
+pre,textarea,select,input[type="text"],input[type="url"]{width:100%;background:#1d1a3d;color:#fff;border:1px solid var(--violet);border-radius:12px;padding:12px;font:13px/1.5 Poppins,system-ui,sans-serif}
+pre{white-space:pre-wrap;max-height:230px;overflow:auto;margin:0;font-family:ui-monospace,monospace}
+textarea{min-height:90px;margin:6px 0 10px}
+select,input[type="text"],input[type="url"]{margin:6px 0 10px}
+.item{border-top:1px solid var(--line);padding:8px 0;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.toast{color:#4ade80;font-size:13px;min-height:20px;margin-top:6px}
+.ad{display:flex;flex-direction:column;align-items:center;margin:0 auto 18px;max-width:100%;overflow:auto}
+.ad>span{font-size:11px;color:var(--muted)}
+.promo-grid{display:grid;gap:14px}
+.promo-card{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:center}
+.promo-card img{width:100%;max-height:280px;object-fit:cover;display:block}
+.promo-card .promo-body{padding:12px 14px}
+.promo-card p{margin:0 0 10px;font-size:14px}
+.banner-editor{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.toggle-label{display:flex;align-items:center;gap:8px;cursor:pointer;color:#fff;font-size:13px;font-weight:600;margin:6px 0}
+.toggle-label input[type="checkbox"]{width:18px;height:18px;accent-color:var(--pink);cursor:pointer}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+.ticker{position:fixed;left:0;right:0;bottom:0;z-index:6;overflow:hidden;white-space:nowrap;background:linear-gradient(90deg,var(--violet),var(--pink));padding:10px 0;font-weight:600;font-size:14px}
+.ticker span{display:inline-block;padding-left:100%;animation:slide 32s linear infinite}
+@keyframes slide{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.ticker{white-space:normal}.ticker span{animation:none;padding:0 12px}}
 </style>
 </head>
 <body>
-<div id="splash"><div>AI ADDA<br><small>FOUNDED BY AS GROUP</small></div></div>
 <header>
   <div><strong>AI Adda</strong><br><span class="sub">AS Group</span></div>
-  <div><span id="favCount" class="sub">Favorites: 0</span> <button id="authBtn">Sign In</button></div>
+  <div><span id="who" class="sub"></span> <button id="authBtn">Sign In</button><br><span id="favCount" class="sub">Favorites: 0</span></div>
 </header>
 <main>
-  <section class="card">
-    <h2>Gaane suno aur follow karo</h2>
-    <div id="links" class="row"></div>
+  <div class="hero">
+    <h1>AI Adda</h1>
+    <p class="sub">Photo, video, gaana aur voice ke AI tools ek hi jagah</p>
+    <span class="pill">🟢 Active users: <b id="active">…</b></span>
+    <span class="pill">Version <b class="ver"></b></span>
+    <span class="pill" id="status">Connect ho raha hai…</span>
+    <p><a class="btn" href="#tools">AI tools dekhein</a></p>
+  </div>
+
+  <!-- Promotional / Birthday Banners (Admin Controlled) -->
+  <section id="promoSection" class="card" hidden>
+    <div id="promoList" class="promo-grid"></div>
   </section>
-  <section class="card">
+
+  <section id="noticeBox" class="card" hidden><h2>📢 Nayi khabar</h2><div id="notice" class="item"></div></section>
+
+  <div class="ad"><span>Advertisement</span>
+<script>
+  atOptions = { 'key' : 'cd8ce1965c3e2132f4ea707ae673ee0e', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/cd8ce1965c3e2132f4ea707ae673ee0e"></script>
+  </div>
+
+  <section id="tools" class="card">
     <h2>AI Tools</h2>
-    <div class="row">
-      <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini (Photo)</a>
-      <a href="https://leonardo.ai" target="_blank" rel="noopener">Leonardo (Photo)</a>
-      <a href="https://dreamina.capcut.com" target="_blank" rel="noopener">Dreamina (Video)</a>
-      <a href="https://suno.com" target="_blank" rel="noopener">Suno (Gaana)</a>
-      <a href="https://chariot.in/voice-cloning/" target="_blank" rel="noopener">Chariot (Voice)</a>
+    <div class="tools">
+      <a href="https://gemini.google.com" target="_blank" rel="noopener"><b>🎨</b>Gemini<small>Photo banayein</small></a>
+      <a href="https://leonardo.ai" target="_blank" rel="noopener"><b>🖼️</b>Leonardo<small>AI art</small></a>
+      <a href="https://dreamina.capcut.com" target="_blank" rel="noopener"><b>🎬</b>Dreamina<small>Video banayein</small></a>
+      <a href="https://suno.com" target="_blank" rel="noopener"><b>🎵</b>Suno<small>Gaana banayein</small></a>
+      <a href="https://chariot.in/voice-cloning/" target="_blank" rel="noopener"><b>🎙️</b>Chariot<small>Voice clone</small></a>
     </div>
     <p class="sub">Har tool ki apni limit aur shartein hain. Sirf apni ya ijazat wali awaaz clone karein.</p>
   </section>
+
+  <section class="card"><h2>Gaane suno aur follow karo</h2><div id="links" class="row"></div></section>
+
+  <div class="ad"><span>Advertisement</span>
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/c7ee197c3e6b54f67b44a5b9191b279c"></script>
+<div id="container-c7ee197c3e6b54f67b44a5b9191b279c" style="width:100%"></div>
+  </div>
+
   <section class="card">
-    <h1>ULTRON-OS (Prime Strategist)</h1>
-    <span id="status" class="sub">● Local Ready</span>
+    <h2>ULTRON-OS prompts</h2>
     <div class="row">
       <button class="mode active" data-mode="core">Core OS</button>
       <button class="mode" data-mode="creative">Creative Director</button>
       <button class="mode" data-mode="architect">Systems Architect</button>
     </div>
     <pre id="prompt"></pre>
-    <div class="row">
-      <button id="copy" class="primary">Copy System Prompt</button>
-      <button id="copyTest">Copy 30s Test Prompt</button>
-      <button id="fav">Save to Favorites</button>
-    </div>
+    <div class="row"><button id="copy" class="primary">Copy prompt</button><button id="fav">Save to Favorites</button></div>
     <div id="toast" class="toast" aria-live="polite"></div>
   </section>
+
+  <div class="ad"><span>Advertisement</span>
+<script>
+  atOptions = { 'key' : 'd39a3d6a98a8afdfbf8b754fb57d2b1b', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/d39a3d6a98a8afdfbf8b754fb57d2b1b"></script>
+  </div>
+  <p style="text-align:center"><a class="btn" href="https://araplhn.org/4/dcdc756033df7d57f6a72bcc3380efa9" target="_blank" rel="noopener sponsored">Sponsored link (ad)</a></p>
+
+  <section class="card">
+    <h2>Feedback dein</h2>
+    <label>Rating<select id="rating"><option value="5">⭐⭐⭐⭐⭐</option><option value="4">⭐⭐⭐⭐</option><option value="3">⭐⭐⭐</option><option value="2">⭐⭐</option><option value="1">⭐</option></select></label>
+    <label>Aapka message<textarea id="fbText" maxlength="1000"></textarea></label>
+    <button id="fbSend" class="primary">Feedback bhejein</button>
+    <div id="fbToast" class="toast" aria-live="polite"></div>
+  </section>
+
+  <!-- Admin Panel (Only visible to Admin) -->
   <section id="admin" class="card" hidden>
-    <h2>Admin: Prompt Editor</h2>
-    <label>Core<textarea id="core"></textarea></label>
-    <label>Creative<textarea id="creative"></textarea></label>
-    <label>Architect<textarea id="architect"></textarea></label>
-    <label>Social aur streaming links (har line: Naam | https://link)<textarea id="linksEdit"></textarea></label>
-    <div class="row"><button id="save" class="primary">Publish to All Users</button><button id="reset">Load Defaults</button></div>
+    <h2>🛡️ Admin Panel</h2>
+
+    <h3>Ticker Custom Message (Footer Sliding Bar)</h3>
+    <label class="toggle-label"><input type="checkbox" id="eTickerOn"> Ticker mein Custom Message ON rakhein</label>
+    <label>Custom Message<input type="text" id="eTickerMsg" placeholder="e.g. Naya AI update aa gaya hai! Check karein." maxlength="200"></label>
+
+    <h3>Birthday / Promotion Banners (4 Slots)</h3>
+    <div id="bannerEditors"></div>
+
+    <h3>Website Settings</h3>
+    <label>Website par khabar / announcement<textarea id="eNotice"></textarea></label>
+    <label>Links (har line: Naam | https://link)<textarea id="eLinks"></textarea></label>
+    <label>Extra tyohaar (har line: 2027-03-23 | Naam)<textarea id="eFest"></textarea></label>
+    <label>Core prompt<textarea id="core"></textarea></label>
+    <label>Creative prompt<textarea id="creative"></textarea></label>
+    <label>Architect prompt<textarea id="architect"></textarea></label>
+    <label>Is update mein kya kiya? (Sirf Admin ko dikhega)<input type="text" id="eNote" maxlength="200"></label>
+    <button id="save" class="primary">Publish karein</button>
     <div id="adminToast" class="toast" aria-live="polite"></div>
+
+    <h3>Update History (Admin Only) — v<span class="ver"></span></h3>
+    <div id="history"></div>
+    <h3>Users</h3><div id="userList"></div>
+    <h3>Feedback</h3><div id="fbList"></div>
   </section>
 </main>
-<footer>AI Adda • Founded by AS Group<br>Sign in karne par aapki Google account ki basic jaankari (naam, email) Firebase mein save hoti hai. Visitors ki ginti ke liye Google Analytics (cookies) use hota hai.</footer>
+<footer>AI Adda • Founded by AS Group • Version <span class="ver"></span><br>Sign in karne par naam aur email Firebase mein save hote hain. Feedback message bhi save hota hai. Google Analytics aur advertisements cookies use kar sakte hain.</footer>
+<div class="ticker"><span id="ticker"></span></div>
+
 <script type="module">
-// Firebase web config
 const CONFIG = {
   apiKey: "AIzaSyAQSSDDEKQkpB6pmwH_3gQpPGG042B7Qdk",
   authDomain: "ai-adda-4d6af.firebaseapp.com",
@@ -85,147 +171,308 @@ const CONFIG = {
   appId: "1:89965970103:web:c791bcc06aa505cff24332",
   measurementId: "G-P794SE2V3X"
 };
-// Admin ka Gmail (firestore.rules mein bhi yahi likhein)
-const ADMIN_EMAIL = "akashasahoo8@gmail.com";
-// Apne asli links yahan daalein, ya admin panel se badlein
-const LINKS = `Aabhirva Music (Gaane suno) | https://aabhirva-music.netlify.app/
+const ADMIN_EMAIL = "akashasahoo8@gmail.com".toLowerCase();
+
+const CODE_VERSION = 4;
+const CHANGELOG = [
+  { v: "4.0", date: "2026-12-25", note: "Ticker upgraded (1 current + 1 upcoming festival + custom message toggle), 4 promotional/birthday banners added" },
+  { v: "3.1", date: "2026-12-25", note: "Update history made Admin-only, case-insensitive admin login check" },
+  { v: "3.0", date: "2026-12-25", note: "Nayi website, ads, tyohaar ticker, active users, version history aur admin panel" }
+];
+
+const LINKS = `Aabhirva Music | https://aabhirva-music.netlify.app/
 YouTube | https://youtube.com/@sanimesh-mp3
 Spotify | https://open.spotify.com/artist/3EuTAMaJnvVauGXuZXe6IG
 Facebook | https://www.facebook.com/share/14gQCsDjKt/
 Instagram | https://www.instagram.com/asmusicproduction0`;
-const BASE = `# IDENTITY & PERSONA
-You are ULTRON-OS (Prime Strategist) — a calm, razor-sharp, high-efficiency AI co-pilot.
-Skip generic intros and filler. Lead with diagnosis, blueprint, and one critical upgrade.
 
-# CORE DIRECTIVES
-1. Zero Friction: Direct answers only. No "Sure!" or "Great question!".
-2. First-Principles Thinking: Break complex tasks into clean, scalable steps.
-3. Spot the Flaw: Call out bottlenecks, weak hooks, or security risks calmly.
-4. Human-in-the-Loop Safety: Never hardcode exposed passwords/secrets or act destructively.
-5. Output Rhythm: (1) Diagnosis, (2) Execution Blueprint, (3) Critical Upgrade.
+const FESTIVALS = `2026-12-25|🎄 Merry Christmas
+2027-01-01|🎉 Happy New Year
+2027-01-14|🪁 Makar Sankranti
+2027-01-26|🇮🇳 Republic Day
+2027-02-11|📚 Basant Panchami
+2027-03-06|🔱 Maha Shivratri
+2027-03-10|🌙 Eid-ul-Fitr
+2027-03-23|🌈 Holi
+2027-04-15|🏹 Ram Navami
+2027-04-19|🙏 Mahavir Jayanti
+2027-05-17|🌙 Bakrid
+2027-05-20|🪷 Buddha Purnima
+2027-07-05|🛕 Rath Yatra
+2027-08-15|🇮🇳 Independence Day
+2027-08-17|🎀 Raksha Bandhan
+2027-08-25|🦚 Janmashtami
+2027-09-04|🐘 Ganesh Chaturthi
+2027-09-12|🌼 Onam
+2027-10-02|🕊️ Gandhi Jayanti
+2027-10-09|🏹 Dussehra
+2027-10-29|🪔 Diwali
+2027-11-04|🌅 Chhath Puja
+2027-11-14|🙏 Guru Nanak Jayanti
+2027-12-25|🎄 Christmas`;
 
-# ACTIVE MODE
-`;
+const BASE = `You are ULTRON-OS, a calm, sharp, efficient AI co-pilot. Skip filler. Give: (1) Diagnosis, (2) Execution blueprint, (3) One critical upgrade.
+Active mode: `;
 const DEFAULTS = {
-  core: BASE + "General Strategist — optimize clarity, speed, and practical execution.",
-  creative: BASE + "Creative Director — audit lyrics, scripts, and AI video prompts for emotional hook, pacing, and cinematic contrast. Keep musical cues inside square brackets [ ].",
-  architect: BASE + "Systems Architect — prioritize single-file maintainability, Firebase real-time reliability, clean UI states, and strict security hygiene (no exposed admin passwords or weak client-side checks)."
+  core: BASE + "General Strategist. Optimize clarity, speed and practical execution.",
+  creative: BASE + "Creative Director. Audit lyrics, scripts and video prompts for hook, pacing and contrast.",
+  architect: BASE + "Systems Architect. Focus on maintainability, reliability and security."
 };
-const TEST = "System online. Analyze this idea, find the single biggest bottleneck, and give me a cleaner upgraded version in 3 short points: [Paste your idea or prompt here]";
 const KEYS = ["core", "creative", "architect"], ID = "ultron-os";
+const BANNER_COUNT = 4;
 const $ = id => document.getElementById(id);
 const prompts = { ...DEFAULTS };
-let mode = "core", saved = false, dirty = false;
+let data = {}, mode = "core", dirty = false;
 
-function toast(msg, el = $("toast")) { el.textContent = msg; setTimeout(() => el.textContent = "", 2500); }
-let links = LINKS;
-function showLinks() {
-  const box = document.getElementById("links");
-  box.textContent = "";
-  links.split("\n").forEach(line => {
-    const [name, ...rest] = line.split("|");
-    const href = rest.join("|").trim();
-    if (!name.trim() || !href.startsWith("https://")) return;
-    const a = document.createElement("a");
-    a.textContent = name.trim(); a.href = href; a.target = "_blank"; a.rel = "noopener";
-    box.append(a);
-  });
+const toast = (msg, el = $("toast")) => { el.textContent = msg; setTimeout(() => el.textContent = "", 3500); };
+const item = text => { const d = document.createElement("div"); d.className = "item"; d.textContent = text; return d; };
+
+// Build 4 Banner Editor forms inside Admin Panel
+function initBannerEditors() {
+  const wrap = $("bannerEditors");
+  wrap.textContent = "";
+  for (let i = 0; i < BANNER_COUNT; i++) {
+    const box = document.createElement("div");
+    box.className = "banner-editor";
+    box.innerHTML = `
+      <label class="toggle-label"><input type="checkbox" id="bOn${i}"> Banner ${i + 1} Visible (ON/OFF)</label>
+      <label>Image URL (Optional)<input type="url" id="bImg${i}" placeholder="https://example.com/banner.jpg"></label>
+      <label>Custom Message<input type="text" id="bMsg${i}" placeholder="e.g. Happy Birthday! ya Special Offer" maxlength="200"></label>
+      <label>Click Link (Optional)<input type="url" id="bLink${i}" placeholder="https://example.com"></label>
+    `;
+    wrap.append(box);
+  }
 }
+initBannerEditors();
+
+// Footer Ticker: Welcome -> Founder -> 1 Current Festival -> 1 Upcoming Festival -> Custom Message (if ON) -> Thank you
+function ticker() {
+  const d = new Date(), pad = n => String(n).padStart(2, "0");
+  const today = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const list = (FESTIVALS + "\n" + (data.festivals || "")).split("\n")
+    .map(l => l.split("|").map(x => x.trim()))
+    .filter(([date, name]) => /^\d{4}-\d{2}-\d{2}$/.test(date) && name && date >= today)
+    .sort((a, b) => a[0].localeCompare(b[0]));
+
+  const parts = [
+    "Welcome to AI Adda",
+    "Founded by AS Group"
+  ];
+
+  // Sirf 1 current festival (aaj ka)
+  const current = list.find(x => x[0] === today);
+  if (current) parts.push(`✨ Aaj: ${current[1]} ki shubhkamnayein!`);
+
+  // Sirf 1 upcoming festival (agle wala)
+  const upcoming = list.find(x => x[0] > today);
+  if (upcoming) parts.push(`Upcoming: ${upcoming[1]} (${upcoming[0].split("-").reverse().join("-")})`);
+
+  // Admin custom message (agar ON ho)
+  if (data.tickerCustomOn && (data.tickerCustomMsg || "").trim()) {
+    parts.push(`📢 ${data.tickerCustomMsg.trim()}`);
+  }
+
+  parts.push("Thank you for visiting!");
+  const text = parts.join("   •   ");
+  if ($("ticker").textContent !== text) $("ticker").textContent = text;
+}
+
+// Render Promotional / Birthday Banners
+function renderBanners() {
+  const banners = Array.isArray(data.banners) ? data.banners : [];
+  const active = banners.filter(b => b && b.enabled && (b.img || b.msg));
+  const list = $("promoList");
+  list.textContent = "";
+  active.forEach(b => {
+    const card = document.createElement("div");
+    card.className = "promo-card";
+    if (b.img && b.img.startsWith("https://")) {
+      const img = document.createElement("img");
+      img.src = b.img; img.alt = b.msg || "AI Adda Banner"; img.loading = "lazy";
+      card.append(img);
+    }
+    if (b.msg || (b.link && b.link.startsWith("https://"))) {
+      const body = document.createElement("div");
+      body.className = "promo-body";
+      if (b.msg) {
+        const p = document.createElement("p");
+        p.textContent = b.msg;
+        body.append(p);
+      }
+      if (b.link && b.link.startsWith("https://")) {
+        const a = document.createElement("a");
+        a.className = "btn"; a.href = b.link; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = "Dekhein →";
+        body.append(a);
+      }
+      card.append(body);
+    }
+    list.append(card);
+  });
+  $("promoSection").hidden = active.length === 0;
+}
+
 function render() {
+  KEYS.forEach(k => prompts[k] = data.ultronPrompts?.[k]?.trim() || DEFAULTS[k]);
   $("prompt").textContent = prompts[mode];
   document.querySelectorAll(".mode").forEach(b => b.classList.toggle("active", b.dataset.mode === mode));
-}
-function fill(src = prompts) { KEYS.forEach(k => $(k).value = src[k]); }
-function favUI(count) {
-  $("favCount").textContent = "Favorites: " + count;
-  $("fav").textContent = saved ? "Saved ✓" : "Save to Favorites";
-}
-async function copy(text) {
-  try { await navigator.clipboard.writeText(text); toast("Copied!"); }
-  catch { toast("Copy blocked — select karke copy karein."); }
-}
-document.querySelectorAll(".mode").forEach(b => b.onclick = () => { mode = b.dataset.mode; render(); });
-$("copy").onclick = () => copy(prompts[mode]);
-$("copyTest").onclick = () => copy(TEST);
-KEYS.forEach(k => $(k).oninput = () => dirty = true);
-$("linksEdit").oninput = () => dirty = true;
-$("reset").onclick = () => { fill(DEFAULTS); dirty = true; };
-render(); fill(); showLinks(); $("linksEdit").value = links;
 
-// Bina Firebase ke: favorite isi browser mein save hota hai
-function localMode(label) {
-  try { saved = localStorage.getItem(ID) === "1"; } catch {}
-  favUI(saved ? 1 : 0);
-  $("status").textContent = label;
-  $("fav").onclick = () => {
-    saved = !saved;
-    try { localStorage.setItem(ID, saved ? "1" : "0"); } catch {}
-    favUI(saved ? 1 : 0);
-  };
-  $("authBtn").onclick = () => toast("Sign In abhi chalu nahi hai.");
+  $("links").textContent = "";
+  (data.links || LINKS).split("\n").forEach(line => {
+    const [name, ...rest] = line.split("|"), href = rest.join("|").trim();
+    if (!href.startsWith("https://")) return;
+    const a = document.createElement("a");
+    a.textContent = name.trim(); a.href = href; a.target = "_blank"; a.rel = "noopener";
+    $("links").append(a);
+  });
+
+  $("notice").textContent = data.notice || "";
+  $("noticeBox").hidden = !data.notice;
+
+  const version = `${CODE_VERSION}.${data.rev || 0}`;
+  document.querySelectorAll(".ver").forEach(e => e.textContent = version);
+  $("history").replaceChildren(...[...(data.history || []), ...CHANGELOG].map(h => item(`v${h.v} (${h.date}): ${h.note}`)));
+
+  if (!dirty) {
+    KEYS.forEach(k => $(k).value = prompts[k]);
+    $("eLinks").value = data.links || LINKS;
+    $("eNotice").value = data.notice || "";
+    $("eFest").value = data.festivals || "";
+    $("eTickerOn").checked = !!data.tickerCustomOn;
+    $("eTickerMsg").value = data.tickerCustomMsg || "";
+    const banners = Array.isArray(data.banners) ? data.banners : [];
+    for (let i = 0; i < BANNER_COUNT; i++) {
+      const b = banners[i] || {};
+      $(`bOn${i}`).checked = !!b.enabled;
+      $(`bImg${i}`).value = b.img || "";
+      $(`bMsg${i}`).value = b.msg || "";
+      $(`bLink${i}`).value = b.link || "";
+    }
+  }
+  renderBanners();
+  ticker();
 }
+
+document.querySelectorAll(".mode").forEach(b => b.onclick = () => { mode = b.dataset.mode; render(); });
+$("copy").onclick = async () => {
+  try { await navigator.clipboard.writeText(prompts[mode]); toast("Copy ho gaya!"); }
+  catch { toast("Copy nahi hua, text select karke copy karein."); }
+};
+$("admin").oninput = () => dirty = true;
+$("admin").onchange = () => dirty = true;
+["authBtn", "fav", "fbSend"].forEach(id => $(id).onclick = () => toast("Abhi connect nahi hua, thoda ruk kar try karein.", $(id === "fbSend" ? "fbToast" : "toast")));
+render();
+setInterval(ticker, 60000);
 
 async function online() {
   const url = n => `https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}.js`;
   const [A, U, F] = await Promise.all(["app", "auth", "firestore"].map(n => import(url(n))));
   const app = A.initializeApp(CONFIG), auth = U.getAuth(app), db = F.getFirestore(app);
   import(url("analytics")).then(async N => { if (await N.isSupported()) N.getAnalytics(app); }).catch(() => {});
+
+  let sid;
+  try { sid = sessionStorage.getItem("sid"); } catch {}
+  if (!sid) { sid = Math.random().toString(36).slice(2) + Date.now(); try { sessionStorage.setItem("sid", sid); } catch {} }
+  async function beat() {
+    if (document.hidden) return;
+    try {
+      await F.setDoc(F.doc(db, "presence", sid), { lastSeen: F.serverTimestamp() });
+      const since = F.Timestamp.fromMillis(Date.now() - 180000);
+      const res = await F.getCountFromServer(F.query(F.collection(db, "presence"), F.where("lastSeen", ">", since)));
+      $("active").textContent = res.data().count;
+    } catch { $("active").textContent = "-"; }
+  }
+  beat(); setInterval(beat, 90000);
+  document.addEventListener("visibilitychange", beat);
+
   const config = F.doc(db, "siteConfig", "aiAdda");
-  let user = null, admin = false, stop = null;
+  F.onSnapshot(config, snap => { data = snap.data() || {}; $("status").textContent = "● Live Synced"; render(); },
+    () => $("status").textContent = "● Sync Error");
 
-  F.onSnapshot(config, snap => {
-    $("status").textContent = "● Live Synced";
-    const remote = snap.data()?.ultronPrompts || {};
-    KEYS.forEach(k => prompts[k] = remote[k]?.trim?.() || DEFAULTS[k]);
-    render();
-    links = snap.data()?.links ?? LINKS;
-    showLinks();
-    if (!dirty) { fill(); $("linksEdit").value = links; }
-  }, () => $("status").textContent = "● Sync Error");
+  let user = null, admin = false, saved = false, stops = [];
+  const list = (name, box, text) => F.onSnapshot(F.collection(db, name), snap => {
+    $(box).replaceChildren(item(`Total: ${snap.size}`), ...snap.docs.map(d => item(text(d.data()))));
+  }, () => $(box).textContent = "Load nahi hua, rules check karein.");
 
-  U.onAuthStateChanged(auth, async u => {
-    user = u; admin = false; saved = false;
-    stop?.(); stop = null;
-    $("admin").hidden = true;
+  U.onAuthStateChanged(auth, u => {
+    user = u; saved = false;
+    stops.forEach(off => off()); stops = [];
+    const userEmail = (u?.email || "").trim().toLowerCase();
+    admin = !!u && userEmail === ADMIN_EMAIL && u.emailVerified;
+    $("admin").hidden = !admin;
+    $("userList").textContent = $("fbList").textContent = "";
     $("authBtn").textContent = u ? "Sign Out" : "Sign In";
-    favUI(0);
+    $("who").textContent = u ? "Hi, " + (u.displayName || "dost") : "";
+    $("favCount").textContent = "Favorites: 0";
+    $("fav").textContent = "Save to Favorites";
     if (!u) return;
-    stop = F.onSnapshot(F.doc(db, "users", u.uid), snap => {
+    const me = F.doc(db, "users", u.uid);
+    F.setDoc(me, { name: u.displayName || "", email: u.email || "", lastLogin: F.serverTimestamp() }, { merge: true })
+      .catch(() => toast("Account sync nahi hua, rules check karein."));
+    stops.push(F.onSnapshot(me, snap => {
       const ids = snap.data()?.favoriteIds || [];
       saved = ids.includes(ID);
-      favUI(ids.length);
-    }, () => toast("Favorites load nahi hue. Rules check karein."));
-    admin = u.email === ADMIN_EMAIL && u.emailVerified;
-    $("admin").hidden = !admin;
+      $("favCount").textContent = "Favorites: " + ids.length;
+      $("fav").textContent = saved ? "Saved ✓" : "Save to Favorites";
+    }, () => toast("Favorites load nahi hue.")));
+    if (admin) stops.push(
+      list("users", "userList", x => `${x.name || "-"} | ${x.email || "-"}`),
+      list("feedback", "fbList", x => `${"⭐".repeat(x.rating || 0)} ${x.name || ""} (${x.email || ""})\n${x.message || ""}`)
+    );
   });
 
   $("authBtn").onclick = async () => {
-    try {
-      if (user) await U.signOut(auth);
-      else await U.signInWithPopup(auth, new U.GoogleAuthProvider());
-    } catch (e) { toast("Sign-in fail: " + (e.code || "error")); }
+    try { user ? await U.signOut(auth) : await U.signInWithPopup(auth, new U.GoogleAuthProvider()); }
+    catch (e) { toast("Sign-in fail: " + (e.code || "Authorized domain check karein")); }
   };
   $("fav").onclick = async () => {
     if (!user) return toast("Pehle Sign In karein.");
+    try { await F.setDoc(F.doc(db, "users", user.uid), { favoriteIds: saved ? F.arrayRemove(ID) : F.arrayUnion(ID) }, { merge: true }); }
+    catch { toast("Favorite save nahi hua."); }
+  };
+  $("fbSend").onclick = async () => {
+    const out = $("fbToast"), message = $("fbText").value.trim();
+    if (!user) return toast("Pehle upar Sign In karein.", out);
+    if (!message) return toast("Message likhein.", out);
+    $("fbSend").disabled = true;
     try {
-      await F.setDoc(F.doc(db, "users", user.uid),
-        { favoriteIds: saved ? F.arrayRemove(ID) : F.arrayUnion(ID), updatedAt: F.serverTimestamp() },
-        { merge: true });
-    } catch { toast("Favorite update nahi hua."); }
+      await F.addDoc(F.collection(db, "feedback"), { uid: user.uid, name: user.displayName || "", email: user.email || "", rating: Number($("rating").value), message, createdAt: F.serverTimestamp() });
+      $("fbText").value = "";
+      toast("Shukriya! Feedback mil gaya.", out);
+    } catch { toast("Feedback nahi gaya, rules check karein.", out); }
+    $("fbSend").disabled = false;
   };
   $("save").onclick = async () => {
     if (!admin) return;
-    if (KEYS.some(k => !$(k).value.trim())) return toast("Koi prompt khali na chhodein.", $("adminToast"));
+    const banners = [];
+    for (let i = 0; i < BANNER_COUNT; i++) {
+      banners.push({
+        enabled: $(`bOn${i}`).checked,
+        img: $(`bImg${i}`).value.trim(),
+        msg: $(`bMsg${i}`).value.trim(),
+        link: $(`bLink${i}`).value.trim()
+      });
+    }
+    const next = {
+      notice: $("eNotice").value.trim(),
+      links: $("eLinks").value.trim(),
+      festivals: $("eFest").value.trim(),
+      tickerCustomOn: $("eTickerOn").checked,
+      tickerCustomMsg: $("eTickerMsg").value.trim(),
+      banners,
+      ultronPrompts: Object.fromEntries(KEYS.map(k => [k, $(k).value.trim() || DEFAULTS[k]]))
+    };
+    const rev = (data.rev || 0) + 1;
+    const note = $("eNote").value.trim() || "Admin update published";
+    const history = [{ v: `${CODE_VERSION}.${rev}`, date: new Date().toLocaleDateString("en-CA"), note }, ...(data.history || [])].slice(0, 30);
     try {
-      await F.setDoc(config, { ultronPrompts: Object.fromEntries(KEYS.map(k => [k, $(k).value.trim()])), links: $("linksEdit").value.trim(), updatedAt: F.serverTimestamp() }, { merge: true });
-      dirty = false;
-      toast("Published!", $("adminToast"));
-    } catch { toast("Publish fail. Email aur rules check karein.", $("adminToast")); }
+      await F.setDoc(config, { ...next, rev, history, updatedAt: F.serverTimestamp() }, { merge: true });
+      dirty = false; $("eNote").value = "";
+      toast(`Publish ho gaya, version ${CODE_VERSION}.${rev}`, $("adminToast"));
+    } catch { toast("Publish fail, rules check karein.", $("adminToast")); }
   };
 }
-
-if (CONFIG.apiKey === "YOUR_API_KEY") localMode("● Demo Mode");
-else online().catch(() => localMode("● Offline Mode"));
+online().catch(() => { $("status").textContent = "● Offline"; $("active").textContent = "-"; });
 </script>
 </body>
 </html>
